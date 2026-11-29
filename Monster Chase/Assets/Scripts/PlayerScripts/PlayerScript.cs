@@ -17,8 +17,10 @@ public class PlayerScript : MonoBehaviour
     public TMP_Text lives_tmp;
     public TMP_Text scores_tmp;
     public GameObject bulletObject;
+    public GameObject invincibilityOrb;
     public bool isBulletOnScreen;
     public int scores;
+    public int lastInvincibilityScore;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -43,6 +45,7 @@ public class PlayerScript : MonoBehaviour
         {
             SceneManager.LoadScene("GameOver");
         }
+        GenerateInvincibilityOrb();
     }
 
     void MovePlayer()
@@ -88,6 +91,11 @@ public class PlayerScript : MonoBehaviour
             lives--;
             Destroy(collision.gameObject);
             lives_tmp.SetText("Lives: {0}", lives);
+        }
+        
+        if (collision.collider.CompareTag("Invincibility"))
+        {
+            Destroy(collision.gameObject);
         }
     }
     
@@ -136,4 +144,14 @@ public class PlayerScript : MonoBehaviour
         ScoreStatic.Score = scores;
         scores_tmp.SetText("Score: {0}", scores);
     }
+
+    void GenerateInvincibilityOrb()
+    {
+        if (scores % 5 == 0 && scores != 0 && scores != lastInvincibilityScore)
+        {
+            var orb = Instantiate(invincibilityOrb);
+            lastInvincibilityScore = scores;
+        }
+    }
 }
+
