@@ -1,5 +1,6 @@
 using NUnit.Framework.Constraints;
 using Unity.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -16,16 +17,19 @@ public class PlayerScript : MonoBehaviour
     public int lives;
     public TMP_Text lives_tmp;
     public TMP_Text scores_tmp;
+    public TMP_Text invincibilityTimerText;
     public GameObject bulletObject;
     public GameObject invincibilityOrb;
     public bool isBulletOnScreen;
     public int scores;
     public int lastInvincibilityScore;
+    public bool isInvincible;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         moveSpeed = 6;
         isGrounded = true;
+        isInvincible = false;
         animator = GetComponent<Animator>();
         rigidbody2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -88,14 +92,19 @@ public class PlayerScript : MonoBehaviour
 
         if (collision.collider.CompareTag("EnemyBullet"))
         {
-            lives--;
+            if (isInvincible == false)
+            {
+                lives--;
+                lives_tmp.SetText("Lives: {0}", lives);
+            }
             Destroy(collision.gameObject);
-            lives_tmp.SetText("Lives: {0}", lives);
         }
         
         if (collision.collider.CompareTag("Invincibility"))
         {
+            isInvincible = true;
             Destroy(collision.gameObject);
+            StartCoroutine(StartInvincibilityTimer());
         }
     }
     
@@ -103,9 +112,12 @@ public class PlayerScript : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            lives = lives - 1;
+            if (isInvincible == false)
+            {
+                lives--;
+                lives_tmp.SetText("Lives: {0}", lives);
+            }
             Destroy(other.gameObject);
-            lives_tmp.SetText("Lives: {0}", lives);
         }
     }
 
@@ -152,6 +164,23 @@ public class PlayerScript : MonoBehaviour
             var orb = Instantiate(invincibilityOrb);
             lastInvincibilityScore = scores;
         }
+    }
+
+    IEnumerator StartInvincibilityTimer()
+    {
+        float timeRemaining = 5f;
+
+        while (timeRemaining > 0)
+        {
+            invincibilityTimerText.text = Mathf.Ceil(timeRemaining).ToString();
+
+            yield return new WaitForSeconds(1f);
+
+            timeRemaining -= 1f;
+        }
+
+        invincibilityTimerText.text = "0";
+        isInvincible = false;
     }
 }
 
