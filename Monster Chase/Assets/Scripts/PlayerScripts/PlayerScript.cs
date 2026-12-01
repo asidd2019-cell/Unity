@@ -159,7 +159,7 @@ public class PlayerScript : MonoBehaviour
 
     void GenerateInvincibilityOrb()
     {
-        if (scores % 5 == 0 && scores != 0 && scores != lastInvincibilityScore)
+        if (scores % 5 == 0 && scores != 0 && scores != lastInvincibilityScore && isInvincible == false)
         {
             var orb = Instantiate(invincibilityOrb);
             lastInvincibilityScore = scores;
@@ -168,7 +168,7 @@ public class PlayerScript : MonoBehaviour
 
     IEnumerator StartInvincibilityTimer()
     {
-        float timeRemaining = 5f;
+        float timeRemaining = 20f;
 
         while (timeRemaining > 0)
         {
@@ -181,6 +181,7 @@ public class PlayerScript : MonoBehaviour
 
         invincibilityTimerText.text = "0";
         isInvincible = false;
+        lastInvincibilityScore = scores;
     }
 }
 
