@@ -20,6 +20,7 @@ public class PlayerScript : MonoBehaviour
     public TMP_Text invincibilityTimerText;
     public GameObject bulletObject;
     public GameObject invincibilityOrb;
+    public GameObject mainCamera;
     public bool isBulletOnScreen;
     public int scores;
     public int lastInvincibilityScore;
@@ -36,6 +37,7 @@ public class PlayerScript : MonoBehaviour
         lives_tmp.SetText("Lives: {0}", lives);
         ScoreStatic.Score = scores;
         scores_tmp.SetText("Score: {0}", scores);
+        invincibilityTimerText.SetText("");
         isBulletOnScreen = false;
     }
 
@@ -96,6 +98,8 @@ public class PlayerScript : MonoBehaviour
             {
                 lives--;
                 lives_tmp.SetText("Lives: {0}", lives);
+                StartCoroutine(RedFlash());
+                StartCoroutine(mainCamera.GetComponent<CameraScript>().Shake(0.12f, 0.08f));
             }
             Destroy(collision.gameObject);
         }
@@ -116,6 +120,8 @@ public class PlayerScript : MonoBehaviour
             {
                 lives--;
                 lives_tmp.SetText("Lives: {0}", lives);
+                StartCoroutine(RedFlash());
+                StartCoroutine(mainCamera.GetComponent<CameraScript>().Shake(0.12f, 0.08f));
             }
             Destroy(other.gameObject);
         }
@@ -172,16 +178,25 @@ public class PlayerScript : MonoBehaviour
 
         while (timeRemaining > 0)
         {
-            invincibilityTimerText.text = Mathf.Ceil(timeRemaining).ToString();
+            invincibilityTimerText.text = "Invincibility: " + Mathf.Ceil(timeRemaining).ToString();
 
             yield return new WaitForSeconds(1f);
 
             timeRemaining -= 1f;
         }
 
-        invincibilityTimerText.text = "0";
+        invincibilityTimerText.text = "";
         isInvincible = false;
         lastInvincibilityScore = scores;
+    }
+
+    IEnumerator RedFlash()
+    {
+        spriteRenderer.color = new Color(1f, 0.5f, 0.5f, 1f);
+
+        yield return new WaitForSeconds(0.15f);
+
+        spriteRenderer.color = Color.white;
     }
 }
 
