@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class PlayerScript : MonoBehaviour
     public int scores;
     public int lastInvincibilityScore;
     public bool isInvincible;
+    public Image vignette;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,6 +41,7 @@ public class PlayerScript : MonoBehaviour
         scores_tmp.SetText("Score: {0}", scores);
         invincibilityTimerText.SetText("");
         isBulletOnScreen = false;
+        ToggleVignette(false);
     }
 
     // Update is called once per frame
@@ -108,7 +111,9 @@ public class PlayerScript : MonoBehaviour
         {
             isInvincible = true;
             Destroy(collision.gameObject);
+            ToggleVignette(true);
             StartCoroutine(StartInvincibilityTimer());
+            StartCoroutine(HeartbeatVignette());
         }
     }
     
@@ -189,6 +194,7 @@ public class PlayerScript : MonoBehaviour
         invincibilityTimerText.text = "";
         isInvincible = false;
         lastInvincibilityScore = scores;
+        ToggleVignette(false);
     }
 
     IEnumerator RedFlash()
@@ -207,6 +213,60 @@ public class PlayerScript : MonoBehaviour
         yield return new WaitForSeconds(0.15f);
 
         spriteRenderer.color = Color.white;
+    }
+
+    public void ToggleVignette(bool enable)
+    {
+        Color color = vignette.color;
+        color.a = enable ? 1f : 0f;
+        vignette.color = color;
+    }
+
+    IEnumerator HeartbeatVignette()
+    {
+        while (isInvincible)
+        {
+            // First heartbeat (LUB)
+            yield return StartCoroutine(PulseVignette(1f, 1f));
+
+            yield return new WaitForSeconds(0.12f);
+
+            // Pause before next heartbeat
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        ToggleVignette(false);
+    }
+
+    IEnumerator PulseVignette(float peakAlpha, float duration)
+    {
+        float elapsed = 0f;
+
+        // Fade IN
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            Color color = vignette.color;
+            color.a = Mathf.Lerp(0f, peakAlpha, elapsed / duration);
+            vignette.color = color;
+
+            yield return null;
+        }
+
+        elapsed = 0f;
+
+        // Fade OUT
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            Color color = vignette.color;
+            color.a = Mathf.Lerp(peakAlpha, 0f, elapsed / duration);
+            vignette.color = color;
+
+            yield return null;
+        }
     }
 }
 
