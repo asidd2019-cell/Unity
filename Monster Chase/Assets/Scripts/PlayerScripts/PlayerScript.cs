@@ -27,6 +27,10 @@ public class PlayerScript : MonoBehaviour
     public int lastInvincibilityScore;
     public bool isInvincible;
     public Image vignette;
+    public AudioSource audioSource;
+    public AudioClip walkSound;
+    public AudioClip jumpSound;
+    public AudioClip shootSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -42,6 +46,7 @@ public class PlayerScript : MonoBehaviour
         invincibilityTimerText.SetText("");
         isBulletOnScreen = false;
         ToggleVignette(false);
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -61,18 +66,21 @@ public class PlayerScript : MonoBehaviour
     {
         if (Keyboard.current.aKey.isPressed)
         {
+            audioSource.PlayOneShot(walkSound);
             this.transform.Translate(-moveSpeed * Time.deltaTime,0,0);
             animator.SetBool("Walk", true);
             spriteRenderer.flipX = true;
         }
         else if (Keyboard.current.dKey.isPressed)
         {
+            audioSource.PlayOneShot(walkSound);
             this.transform.Translate(moveSpeed * Time.deltaTime,0,0);
             animator.SetBool("Walk", true);
             spriteRenderer.flipX = false;
         }
         else
         {
+            
             animator.SetBool("Walk", false);
         }
     }
@@ -81,6 +89,7 @@ public class PlayerScript : MonoBehaviour
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded == true)
         {
+            audioSource.PlayOneShot(jumpSound);
             rigidbody2D.linearVelocity = new Vector2(rigidbody2D.linearVelocity.x, jumpForce);
             animator.SetBool("Jump", true);
             isGrounded = false;
@@ -136,6 +145,7 @@ public class PlayerScript : MonoBehaviour
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && isBulletOnScreen == false)
         {
+            audioSource.PlayOneShot(shootSound);
             StartCoroutine(YellowFlash());
             if (spriteRenderer.flipX == true)
             {
