@@ -34,7 +34,6 @@ public class PlayerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        moveSpeed = 6;
         isGrounded = true;
         isInvincible = false;
         animator = GetComponent<Animator>();
@@ -47,6 +46,8 @@ public class PlayerScript : MonoBehaviour
         isBulletOnScreen = false;
         ToggleVignette(false);
         audioSource = GetComponent<AudioSource>();
+        audioSource.clip = walkSound;
+        audioSource.loop = true;
     }
 
     // Update is called once per frame
@@ -66,21 +67,25 @@ public class PlayerScript : MonoBehaviour
     {
         if (Keyboard.current.aKey.isPressed)
         {
-            audioSource.PlayOneShot(walkSound);
             this.transform.Translate(-moveSpeed * Time.deltaTime,0,0);
             animator.SetBool("Walk", true);
             spriteRenderer.flipX = true;
+
+            if (!audioSource.isPlaying)
+                audioSource.Play();
         }
         else if (Keyboard.current.dKey.isPressed)
         {
-            audioSource.PlayOneShot(walkSound);
             this.transform.Translate(moveSpeed * Time.deltaTime,0,0);
             animator.SetBool("Walk", true);
             spriteRenderer.flipX = false;
+
+            if (!audioSource.isPlaying)
+                audioSource.Play();
         }
         else
         {
-            
+            audioSource.Stop();
             animator.SetBool("Walk", false);
         }
     }
