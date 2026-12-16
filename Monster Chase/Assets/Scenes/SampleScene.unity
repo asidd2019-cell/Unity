@@ -9244,7 +9244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f488750f6b1646c45bf49cb4d5d358e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
-  moveSpeed: 0
+  moveSpeed: 6
   animator: {fileID: 0}
   jumpForce: 18
   isGrounded: 0
@@ -9266,6 +9266,7 @@ MonoBehaviour:
   walkSound: {fileID: 8300000, guid: 16df107b5ce68cd488f34494b9a8a9fb, type: 3}
   jumpSound: {fileID: 8300000, guid: 248acd7bbbe513444a5663de9121291b, type: 3}
   shootSound: {fileID: 8300000, guid: f2bfcb17f5dc227498954cf7cf50524d, type: 3}
+  enemyHitSound: {fileID: 8300000, guid: 21383760fbdd96d49a231b2fc09641f4, type: 3}
 --- !u!95 &1970826675
 Animator:
   serializedVersion: 7

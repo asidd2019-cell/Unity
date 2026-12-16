@@ -31,6 +31,7 @@ public class PlayerScript : MonoBehaviour
     public AudioClip walkSound;
     public AudioClip jumpSound;
     public AudioClip shootSound;
+    public AudioClip enemyHitSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -182,6 +183,7 @@ public class PlayerScript : MonoBehaviour
         scores=scores+1;
         ScoreStatic.Score = scores;
         scores_tmp.SetText("Score: {0}", scores);
+        audioSource.PlayOneShot(enemyHitSound);
     }
 
     void GenerateInvincibilityOrb()
