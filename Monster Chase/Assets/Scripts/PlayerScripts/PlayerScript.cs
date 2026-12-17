@@ -32,6 +32,8 @@ public class PlayerScript : MonoBehaviour
     public AudioClip jumpSound;
     public AudioClip shootSound;
     public AudioClip enemyHitSound;
+    public AudioClip playerHitSound;
+    public AudioClip powerUpSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -114,6 +116,7 @@ public class PlayerScript : MonoBehaviour
         {
             if (isInvincible == false)
             {
+                audioSource.PlayOneShot(playerHitSound);
                 lives--;
                 lives_tmp.SetText("Lives: {0}", lives);
                 StartCoroutine(RedFlash());
@@ -124,6 +127,7 @@ public class PlayerScript : MonoBehaviour
         
         if (collision.collider.CompareTag("Invincibility"))
         {
+            audioSource.PlayOneShot(powerUpSound);
             isInvincible = true;
             Destroy(collision.gameObject);
             ToggleVignette(true);
@@ -138,6 +142,7 @@ public class PlayerScript : MonoBehaviour
         {
             if (isInvincible == false)
             {
+                audioSource.PlayOneShot(playerHitSound);
                 lives--;
                 lives_tmp.SetText("Lives: {0}", lives);
                 StartCoroutine(RedFlash());

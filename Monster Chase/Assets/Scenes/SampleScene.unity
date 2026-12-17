@@ -9267,6 +9267,8 @@ MonoBehaviour:
   jumpSound: {fileID: 8300000, guid: 248acd7bbbe513444a5663de9121291b, type: 3}
   shootSound: {fileID: 8300000, guid: f2bfcb17f5dc227498954cf7cf50524d, type: 3}
   enemyHitSound: {fileID: 8300000, guid: 21383760fbdd96d49a231b2fc09641f4, type: 3}
+  playerHitSound: {fileID: 8300000, guid: 31850647453eb8e4abb4dde762035dc6, type: 3}
+  powerUpSound: {fileID: 8300000, guid: 5af095b7198b42d43b85647ffa0d3322, type: 3}
 --- !u!95 &1970826675
 Animator:
   serializedVersion: 7
